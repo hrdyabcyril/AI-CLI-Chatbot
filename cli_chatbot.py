@@ -1,14 +1,18 @@
 import requests
 import time
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 #API Configuration
-URL = "http://192.168.1.235:11435/api/generate"
+URL = os.getenv("API_URL")
 
 HEADERS = { 
     "Content-Type": "application/json"
 }
 
-MODEL = "gemma3:12b"
+MODEL = os.getenv("MODEL")
 
 conversation = []
 
